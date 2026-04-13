@@ -1,0 +1,223 @@
+\documentclass[journal,12pt,onecolumn,final]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{caption}
+\captionsetup{justification=centering}
+\doublespacing
+\begin{document}
+\title{\textbf{\textit{Evaluating Hand Gesture Interfaces}}}
+\author{
+\IEEEauthorblockN{{{\textit{Kaushik Budida, Prema Latha Kolukulapally}} }} \\
+\IEEEauthorblockA{
+\textit{Department of Computer Science} \\
+\ {\textit{Missouri State University}}\\
+\ {\textit{Springfield, USA}} \\
+\{\textit{kb545s, pk936s\}@missouristate.edu}}
+}
+\maketitle
+\section{{\textbf{Problem Description}}}
+
+\noindent Our project aim is to evaluate the efficiency and usability of a hand gesture-based interface developed for image selection by simple hand gestures.
+\begin{itemize}
+\item The main idea of our project is that each hand gesture corresponds to a unique image. \item The appropriate image is colored green when the appropriate gesture is displayed to the webcam.
+\item The design element is user-centered design that provides an intuitive and responsive interface for user interaction without making physical contact, more like a touchless system.
+\item Our project target users are basic computer users.
+\item We would display a grid of images like A, B, C, D on the screen. Users will be using hand gestures to select a specific image.
+\item A predetermined number of hand gestures such as one finger, two fingers, open palm and thumb up will be predefined, each will be linked to an associated image.
+\item Our project’s aim is to provide insights on how well hand gesture interfaces work for basic selection tasks and how to enhance them for more widespread real-world applications.
+\end{itemize}
+\begin{IEEEkeywords}
+\noindent Hand Gesture Recognition, User-Centered Design, Touchless Interface, MediaPipe, OpenCV, Human-Computer Interaction (HCI), Usability Testing, Image Selection Interface, Task Completion Time, Error Rate, User Satisfaction
+\end{IEEEkeywords}
+
+\section{\textbf{Literature Review}}
+\label{sec:lit_rev} 
+\noindent Natural interaction between humans and computers depends  heavily on accurate gesture recognition, especially in touchless devices where users can select images using simple hand movements. Developing such systems requires large and well-defined datasets \cite{Zhang2018} contains over 24,000 gesture samples recorded from a first-person perspective under different lighting conditions and backgrounds. This diversity helps in teaching deep learning models to work effectively in a range of different environments.
+This research study, WiGRUNT \cite{gu2022} identifies gestures by utilizing Wi-Fi signals instead of cameras. It showed that by utilizing a dual attention technique which focuses on the most important elements of the motion, gesture detection can still be successful in systems that lacks optical sensors.
+Köpüklü et al. proposed a two-level CNN model designed to improve real-time gesture recognition while working efficiently with limited memory and processing power. Their method uses a sliding window along with a detection and classification system. This setup is like the real-time gesture recognition using a webcam in our project \cite{kopuklu2020}.
+Similarly, Song et al. \cite{song2012} developed a different architecture that detects hand and body movements using stereo cameras. Even when handling continuous or clogged input streams, their model which uses LDCRF to combine static and dynamic features illustrated good performance.
+Lin et al. \cite{lin2014} focused on real time applications and developed a CNN based gesture detection system that utilizes a Gaussian Mixture Model(GMM) for skin identification and adapts for hand movement to enhance precision in different lighting conditions and hand directions. Furthermore, \cite{lin2014} stressed that preprocessing methods, such as altering hand posture, are important for assuring accurate gesture detection, specifically when using simple webcam setups.
+Cho and Jeong \cite{cho2017} showed that service robots capacity to recognize gestures is significantly affected by background clutter, lighting conditions, and gesture consistency. During our experimental design we will consider these elements into account.
+Singh et al. \cite{singh2014} proposed a hybrid gesture recognition method for Indian Sign Language by combining Mel Frequency Cepstral Coefficients (MFCC) and Discrete Wavelet Transform (DWT) features with SVM and KNN classifiers. This method , like our use of landmark-based analysis for gesture mapping, \cite{singh2014} showed how integrating different kinds of features can enhance classification accuracy.
+Support Vector Machines (SVMs) worked best while working with small, well-defined set of hand  models for static gesture recognition. Although the fact that our approach does not uses conventional machine learning, \cite{savaris2010} results support our methodology. To identify gesture based on the number of fingers extended and their locations, we use MediaPipe to recognize hand landmarks and OpenCV to apply rule-based logic. Our method stays quick and accurate without needing complicated models or lot of training data because we focused on limited number of simple gestures, such as one finger, two fingers.
+Wang et al. designed a quick and efficient method that uses CNNs to identify individual gestures without relying on depth maps. To capture the shape and motion of gestures in a single image, they developed three different special images, Motion Normal Images(DDMNIS), Depth Normal Images(DDNIs), and Dynamic Depth Images(DDIs). Their system was strong option for real time gesture identification, as shown by its outstanding results and second place finish in the 2016 ChaLearn LAP challenge, despite using only depth data \cite{wang2016}.
+Sabbella et al. showed that virtual character in Virtual reality(VR) can be utilized to develop gesture datasets in a secure and reliable way. In further this method may be helpful for generating more training data for our system \cite{sabella2024}. Song et al. further emphasized the importance of combining both hand and body movement for more précised and natural gesture recognition \cite{song2012}.
+To enhance the identification and scalability Reyes et al. utilized Dynamic Temporal Warping(DTW) with weighted features to focus on key hand positions in depth sensing systems \cite{reyes2011}. Integrating real and virtual data can become a useful approach for developing flexible gesture recognition systems, according to studies by Sabbella et al. and real time gesture training research \cite{sabella2024}.
+In systems meant for continuous interaction, it's crucial that the computer not only understands gestures accurately but also responds consistently. For systems like ours that can differentiate between various hand forms like one, two fingers or an open palm, Freeman and Roth proposed using local orientation histograms to store important elements of gestures \cite{freeman1995}.
+\section{\textbf{Background}}
+\noindent Our solution uses MediaPipe and OpenCV, two robust and portable computer vision libraries for creating a contactless and user-friendly hand gesture interface with just a webcam, these tools will enable us to detect and respond to hand gestures in real time.
+
+\section{\textbf{Methodology}}
+
+\begin{itemize}
+\item We will be using MediaPipe and OpenCV recognition tools. These tools will detect and recognize hand gestures through the webcam.
+
+\item When the correct gesture is detected, the matching image will be visually highlighted in green to signify successful recognition.
+
+\item A series of gesture-image matching activities, such as ‘Show gesture for image A’, will be given to participants.
+\item There are two aspects of data collection: \textbf{Task completion time} and \textbf{Number of failed tries}.
+\item Our project will focus on learnability, efficiency and error rate which are essential in HCI.
+\item The data collected will be statistically analyzed to determine how gesture interfaces affect speed, accuracy, and user experience.
+\end{itemize}
+\subsection{\textbf{Experimental Design - {Task Completion Time Efficiency}}}
+\begin{itemize}
+\item \textbf{\textit{Objective}} : Measure how long and accurately users take to perform the correct gesture after being asked.
+\item\textbf{\textit{Hypothesis}} : Users will complete hand gesture tasks in 1 minute.
+\item\textbf{\textit{Independent Variable}} : Type of gestures for A, B, C, D [\ref{fig:gestureA}, \ref{fig:gestureB}, \ref{fig:gestureC}, \ref{fig:gestureD}] respectively.
+
+\centering {\textbf{\textit{Hand Gestures for Image Selection}}}
+
+\begin{figure}[h]
+\centering
+
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Index Finger.jpeg}
+\captionsetup{justification=centering}
+\caption{Gesture A - Index Finger}
+\label{fig:gestureA}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Victory.jpeg}
+\captionsetup{justification=centering}
+\caption{Gesture B - Victory}
+\label{fig:gestureB}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Open Palm.jpeg}
+\captionsetup{justification=centering}
+\caption{Gesture C - Open Palm}
+\label{fig:gestureC}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Thumb Up.jpeg}
+\captionsetup{justification=centering}
+\caption{Gesture D - Thumb Up}
+\label{fig:gestureD}
+\end{minipage}
+
+\end{figure}
+
+\item\textbf{\textit{Dependent Variable}} : The task completion time is recorded by using built-in counter of 1 minute.
+\end{itemize}
+
+\subsection{\textbf{Experimental Flow}}
+
+\begin{itemize}
+\item We have to run the code.
+\item The code will automatically initialize webcame to capture hand gestures.
+\item After initializing user will able to view grid of images on the screen showing letters A,B,C,D.
+\item Automatically timer of 1 minute will starts and we manually propmt the user to perform respective gesture.
+\item System detects the gesture by using MediaPipe and OpenCV.
+\item Checks if detected gesture matches the expected gesture if yes, it will be highlighted in green colour [\ref{fig:gesture_interface}] and records the gesture label, start and stop time and user information into csv log.
+
+\begin{figure}[H]
+\centering
+
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Highlighted A.png}
+\captionsetup{justification=centering}
+\caption*{Gesture A - Index Finger}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Highlighted B.png}
+\captionsetup{justification=centering}
+\caption*{Gesture B - Victory}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Highlighted C.png}
+\captionsetup{justification=centering}
+\caption*{Gesture C - Open Palm}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Highlighted D.png}
+\captionsetup{justification=centering}
+\caption*{Gesture D - Thumb Up}
+\end{minipage}
+
+\vspace{0.5cm}
+\caption{Live interface showing correct hand gesture detection with highlighted boxes.}
+\label{fig:gesture_interface}
+\end{figure}
+
+
+
+\item After a minute timer stops automatically and session ends and the data is saved into a csv file.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.8\linewidth, height=97mm, keepaspectratio]{Flow Chart.png}
+\caption{Experiment Flow}
+\label{fig1}
+\end{figure}
+
+\section{\textbf{Results and Analysis}}
+\subsection{\textbf{Time distribution graphs showing the time taken for each gesture}}
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.8\linewidth, height=97mm, keepaspectratio]{graph.png}
+\caption{Time Distribution For Each Gesture}
+\label{fig2}
+\end{figure}
+\noindent The bar graph [\ref{fig2}] shows the mean time consumed by individual users in conducting four hand gestures A,B,C,D. The X-axis indicates the various gesture types and the Y-axis shows the average time in seconds consumed in conducting each gesture. Each colored bar represents an individual user thereby allowing a visual examination of gesture performance for various users.The findings show that gestures A and B were generally quicker to execute whereas gesture D took more mean time and was more variable indicating that it may be more complicated or less automatic. Gesture C had relatively consistent performance among users.This analysis helps us to determine which gestures perform optimally for better usability.
+
+\subsection{\textbf{T-test to compare task completion times across different gestures}}
+\begin{itemize}
+\item The bar graph [\ref{fig}] shows p-values resulting from T-tests comparing the average time to perform each pair of gestures A, B, C, D. All gesture pairs are on the X-axis and their respective p-values on the Y-axis. A dashed black line indicates the threshold p = 0.05, any bar below this line is a highly probable difference between the two gestures.
+
+\item From the results, the comparison of Gesture C and Gesture D has a p-value less than 0.05, which is marked in red, meaning there is a high possible difference in completion time. This implies that users took significantly different times to conduct Gesture C when compared to Gesture D.
+
+\item The comparisons [\ref{fig}] A vs B, A vs C, A vs D, B vs C, and B vs D all have p-values above 0.05, showing there is no huge difference between the times required; differences here are most likely due to chance variation. This comparison shows that Gesture D may be more intricate or of longer duration than Gesture C, whereas the remaining gestures have greater time consistency among users to execute them.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.8\linewidth, height=97mm, keepaspectratio]{T-Test.png}
+\caption{T-Test}
+\label{fig}
+\end{figure}
+
+\item \textit{\textbf{T-test Formula (Welch’s T-test):}}
+\[
+t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
+\]
+
+where, 
+$\bar{x}_1$, $\bar{x}_2$ are the sample means (average time taken for each gesture),
+$s_1^2$, $s_2^2$ are the sample variances of each group,
+$n_1$, $n_2$ are the number of observations (sample sizes) in each group
+\end{itemize}
+
+\section{\textbf{Conclusion}}
+\noindent In this project, we designed and tested a hand gesture-based image selection system with a webcam and computer vision libraries MediaPipe and OpenCV. We wanted to see how good the gesture recognition system was, how intuitive it was to use, and how easy it was to learn to do simple selection tasks.
+We designed an experiment to measure how long it takes to complete a task and used T-tests for statistical analysis. This helped us find important differences in how well people performed different gestures. The results showed that Gestures A, B, and C worked similarly for most users. However, Gesture D took longer and had more differences in performance, suggesting it might be harder or not as easy to understand.
+The T-test also established that the only statistically significant performance time difference was between Gesture C and Gesture D. This emphasizes the need for gesture simplicity and clarity to enhance user interaction and minimize task completion time.
+The project demonstrates that hand gesture interfaces can be effective and simple for people to operate for basic tasks. Future research can be adding more gestures, enabling the system to detect gestures with varying lighting and backgrounds, and incorporating real-time feedback to further improve it.
+
+ \bibliographystyle{IEEEtran} 
+ \bibliography{refs}
+
+\end{document}
